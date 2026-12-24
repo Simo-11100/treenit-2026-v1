@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Treenit" />
-  <title>Treenit 2026</title>
+  <title>Treenit</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon-192.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon-192.svg" />
@@ -440,6 +440,70 @@
     }
     .setup-title { font-size: 16px; font-weight: 700; color: #1a73e8; margin-bottom: 6px; }
     .setup-sub   { font-size: 13px; color: #666; line-height: 1.5; }
+  
+    /* ── JUHLARUUTU ───────────────────────── */
+    #cheer { display:none; position:fixed; inset:0; z-index:500; background:rgba(20,24,40,.6);
+             align-items:center; justify-content:center; padding:16px; }
+    #cheer.open { display:flex; }
+    .cheer-card { position:relative; background:#fff; color:#222; border-radius:20px; padding:20px;
+                  width:100%; max-width:380px; max-height:90vh; overflow:auto; text-align:center; }
+    #cheerTitle { font-size:30px; font-weight:800; color:#4285f4; }
+    #cheerSport { font-size:16px; font-weight:700; margin:6px 0 12px; }
+    #cheerStats > div, #cheerBase, #cheerFact { border-radius:12px; padding:10px; margin-top:8px;
+                  font-size:14px; line-height:1.4; }
+    #cheerStats > div { background:#e8f0fe; }
+    #cheerBase { background:#e6f4ea; font-weight:700; }
+    #cheerBase:empty { display:none; }
+    #cheerFact { background:#fef7e0; }
+    #cheerReset { display:block; margin:8px auto 0; background:none; border:0; color:#777;
+                  font-size:12px; text-decoration:underline; }
+    #confetti { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+    #confetti i { position:absolute; top:-14px; width:8px; height:14px; border-radius:2px;
+                  animation:fall linear forwards; }
+    @keyframes fall { to { transform:translateY(105vh) rotate(720deg); } }
+    @media (prefers-reduced-motion: reduce) { #confetti { display:none; } }
+    /* ── TILASTOT v2 ───────────────────────── */
+    #view-tilastot { max-width:640px; margin:0 auto; }
+    #view-tilastot .card { padding:18px; }
+    #view-tilastot .card-title { font-size:18px; }
+    #view-tilastot .progress-sub, #view-tilastot .dist-vals { font-size:13px; }
+    #view-tilastot .dist-header { font-size:15px; }
+    #view-tilastot .dist-track { height:14px; border-radius:7px; }
+    #view-tilastot .stat-val { font-size:28px; }
+    #view-tilastot .stat-lbl { font-size:12px; }
+    #view-tilastot .hm-cell, #view-tilastot .hm-wk-num { width:20px; }
+    #view-tilastot .hm-cell { height:20px; border-radius:4px; }
+    .stats-2 { grid-template-columns:1fr 1fr; }
+    .ring { width:210px; height:210px; margin:4px auto 10px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center; background:#e8eaf0; }
+    .ring-in { width:164px; height:164px; border-radius:50%; background:#fff; display:flex;
+               flex-direction:column; align-items:center; justify-content:center; }
+    .ring-pct { font-size:46px; font-weight:800; color:#1a1a1a; }
+    .ring-sub { font-size:14px; color:#666; }
+    .week-sub { text-align:center; font-size:15px; font-weight:600; color:#333; }
+    .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+    .kpi { border-radius:18px; padding:20px 10px; min-height:142px; text-align:center; color:#fff;
+           display:flex; flex-direction:column; justify-content:center; }
+    .kpi-val { font-size:52px; font-weight:800; line-height:1.1; }
+    .kpi-lbl { font-size:15px; font-weight:600; margin-top:4px; }
+    .k1 { background:#1a73e8; } .k2 { background:#c2410c; } .k3 { background:#15803d; } .k4 { background:#7c3aed; }
+    .trend-main { font-size:22px; font-weight:800; line-height:1.3; }
+    .trend-line { font-size:15px; margin-top:8px; color:#15803d; font-weight:700; }
+    .trend-line:empty { display:none; }
+    .trend-tip { margin-top:12px; padding:12px; border-radius:12px; background:#fef7e0; font-size:15px; line-height:1.45; }
+    #view-tilastot .bars-chart { height:170px; gap:6px; }
+    #view-tilastot .bar-val, #view-tilastot .goal-tag { font-size:12px; }
+    #view-tilastot .bar-val { top:-18px; }
+    #view-tilastot .bar-wk-lbl { font-size:11px; }
+    #view-tilastot .bars-outer { padding-top:24px; }
+    .wk-table { width:100%; border-collapse:collapse; margin-top:12px; font-size:15px; }
+    .wk-table th { font-size:12px; color:#777; text-align:right; padding:6px 4px; }
+    .wk-table td { text-align:right; padding:9px 4px; border-top:1px solid #eee; }
+    .wk-table th:first-child, .wk-table td:first-child { text-align:left; }
+    .up { color:#15803d; font-weight:700; } .down { color:#666; }
+    .voima-grid { margin:12px 0 0; }
+    .voima-grid .kpi { min-height:100px; padding:12px 8px; background:#0f766e; }
+    .voima-grid .kpi-val { font-size:34px; }
   </style>
 </head>
 <body>
@@ -447,7 +511,7 @@
   <!-- ════════════ HEADER ════════════ -->
   <header class="app-header">
     <div>
-      <div class="app-title">🏋️ Treenit 2026</div>
+      <div class="app-title">🏋️ Treenit <span class="yr"></span></div>
       <div class="app-sub" id="headerSub">Kirjaudu ensin →</div>
     </div>
     <button class="user-badge" id="headerBadge" onclick="showView('asetukset')">–</button>
@@ -484,7 +548,7 @@
     <div class="card">
       <div class="card-title">ℹ️ Sovellus</div>
       <div class="setting-row">
-        <div><div class="setting-label">Versio</div><div class="setting-sub">Treenit 2026 PWA</div></div>
+        <div><div class="setting-label">Versio</div><div class="setting-sub">Treenit PWA</div></div>
         <div class="setting-value" style="color:#9aa0a6;">v2.0</div>
       </div>
       <div class="setting-row">
@@ -517,6 +581,10 @@
           <label for="tPyoraily">🚴 Pyöräily</label>
           <input class="ts-radio" type="radio" id="tSalibandy"  name="tag" value="Salibandy" />
           <label for="tSalibandy">🏑 Salibandy</label>
+          <input class="ts-radio" type="radio" id="tKavely"     name="tag" value="Kävely" />
+          <label for="tKavely">🚶 Kävely</label>
+          <input class="ts-radio" type="radio" id="tKotitreeni" name="tag" value="Kotitreeni" />
+          <label for="tKotitreeni">🏠 Kotitreeni</label>
         </div>
 
         <label class="field-label">Päivä</label>
@@ -565,24 +633,53 @@
         </button>
       </div>
       <div id="tilastotStatus" class="status-msg"></div>
-      <div class="progress-wrap">
-        <div class="progress-header">
-          <span id="weekLabel"  class="progress-title">–</span>
-          <span id="weekNums"   class="progress-nums">– / – min</span>
-        </div>
-        <div class="progress-track"><div id="weekFill" class="progress-fill" style="width:0%"></div></div>
-        <div id="weekSub" class="progress-sub"></div>
-      </div>
+      <div id="weekRing" class="ring"><div class="ring-in">
+        <div id="ringPct" class="ring-pct">–</div>
+        <div id="weekNums" class="ring-sub">– / – min</div>
+      </div></div>
+      <div id="weekSub" class="week-sub"></div>
+      <div id="statsEmpty" class="no-data">Ei dataa — tallenna suoritus tai paina&nbsp;↻</div>
+    </div>
 
-      <!-- 8-vko pylväät -->
-      <div class="card-title" style="margin-top:4px;">📊 8 viikkoa</div>
+    <!-- Laatat -->
+    <div class="kpi-grid">
+      <div class="kpi k1"><div id="kpiDelta" class="kpi-val">–</div><div id="kpiDeltaLbl" class="kpi-lbl">min vs. viime viikko</div></div>
+      <div class="kpi k2"><div id="kpiStreak" class="kpi-val">–</div><div class="kpi-lbl">viikon putki 🔥</div></div>
+      <div class="kpi k3"><div id="summTotal" class="kpi-val">–</div><div class="kpi-lbl">minuuttia yhteensä</div></div>
+      <div class="kpi k4"><div id="kpiCount" class="kpi-val">–</div><div class="kpi-lbl">suoritusta yhteensä</div></div>
+    </div>
+
+    <!-- Trendi -->
+    <div class="card">
+      <div class="card-title">🚀 Trendi ja suositus</div>
+      <div id="trendMain" class="trend-main">–</div>
+      <div id="trendBase" class="trend-line"></div>
+      <div id="trendTip" class="trend-tip"></div>
+    </div>
+
+    <!-- Voima -->
+    <div class="card" id="voimaCard" style="display:none;">
+      <div class="card-title">💪 Voima</div>
+      <div id="voimaMain" class="trend-main"></div>
+      <div id="voimaRyhmat" class="kpi-grid voima-grid"></div>
+      <table class="wk-table">
+        <thead><tr><th>Liike</th><th>Arvio 1RM</th><th>Muutos</th></tr></thead>
+        <tbody id="voimaRows"></tbody>
+      </table>
+      <div class="progress-sub">Arvio sarjapainoista ja toistoista. Muutos verrattuna liikkeen ensimmäiseen kertaan.</div>
+    </div>
+
+    <!-- 10 viikkoa -->
+    <div class="card">
+      <div class="card-title">📊 10 viikkoa (min)</div>
       <div class="bars-outer" id="barsOuter">
-        <div class="bars-chart"   id="barsChart"></div>
+        <div class="bars-chart" id="barsChart"></div>
         <div class="bar-wk-labels" id="barsLabels"></div>
       </div>
-      <div id="statsEmpty" class="no-data">
-        Ei dataa — tallenna suoritus tai paina&nbsp;↻
-      </div>
+      <table class="wk-table">
+        <thead><tr><th>Viikko</th><th>Min</th><th>Muutos</th><th>Tavoite</th></tr></thead>
+        <tbody id="wkRows"></tbody>
+      </table>
     </div>
 
     <!-- Kuukausi -->
@@ -600,20 +697,10 @@
 
     <!-- Yhteenvetoluvut -->
     <div class="card">
-      <div class="card-title">📈 Yhteenveto</div>
-      <div class="stats-3">
-        <div class="stat-box">
-          <div id="summTotal"   class="stat-val">–</div>
-          <div class="stat-lbl">minuuttia yht.</div>
-        </div>
-        <div class="stat-box">
-          <div id="summAvg"     class="stat-val">–</div>
-          <div class="stat-lbl">min / aktiiviviikko</div>
-        </div>
-        <div class="stat-box">
-          <div id="summBest"    class="stat-val">–</div>
-          <div class="stat-lbl">paras viikko (min)</div>
-        </div>
+      <div class="card-title">📈 Tämä vuosi</div>
+      <div class="stats-3 stats-2">
+        <div class="stat-box"><div id="summAvg" class="stat-val">–</div><div class="stat-lbl">min / aktiiviviikko</div></div>
+        <div class="stat-box"><div id="summBest" class="stat-val">–</div><div class="stat-lbl">paras viikko (min)</div></div>
       </div>
 
       <!-- Lajien jakauma -->
@@ -624,7 +711,7 @@
 
     <!-- Vuosi heatmap -->
     <div class="card">
-      <div class="card-title">🗓️ Vuosi 2026</div>
+      <div class="card-title">🗓️ Vuosi <span id="hmYear"></span></div>
       <div class="heatmap-scroll">
         <div id="heatmapRow" class="heatmap-row"></div>
       </div>
@@ -739,7 +826,7 @@
         <div class="record-box">
           <div class="record-icon">🗓️</div>
           <div id="recActiveWeeks" class="record-val">–</div>
-          <div class="record-lbl">Aktiivisia viikkoja 2026</div>
+          <div class="record-lbl">Aktiivisia viikkoja <span class="yr"></span></div>
         </div>
       </div>
     </div>
@@ -865,6 +952,19 @@
 
 
   <!-- ════════════ SCRIPT ════════════ -->
+  <div id="cheer" role="dialog" aria-modal="true" aria-labelledby="cheerTitle">
+    <div class="cheer-card">
+      <div id="cheerTitle"></div>
+      <div id="cheerSport"></div>
+      <div id="cheerStats"></div>
+      <div id="cheerBase"></div>
+      <div id="cheerFact"></div>
+      <button type="button" class="btn btn-primary" style="margin-top:14px;" onclick="closeCheer()">Jes, jatketaan! 💪</button>
+      <button type="button" id="cheerReset" onclick="resetBaseline()">Nollaa lähtötaso</button>
+    </div>
+    <div id="confetti"></div>
+  </div>
+
   <script>
   
   const API_URL = "https://script.google.com/macros/s/AKfycbw9ebEapmtenLRhRwacDyj5sRcuRrRl5g0twQSjEI4ShG6cUB120SyGAzwNA9SJtZbt/exec";
@@ -888,8 +988,11 @@
   let mins    = 0;
   let wgt     = 0;
   let cached  = null;   // last json.saved
+  let voimaData = null;
   let calYear = new Date().getFullYear();
   let calMon  = new Date().getMonth();   // 0-indexed
+
+  document.querySelectorAll('.yr').forEach(e => { e.textContent = new Date().getFullYear(); });
 
   // ── Navigation ─────────────────────────────────────────────────────
   function showView(name) {
@@ -1054,18 +1157,31 @@
 
   function renderAll(s) {
     // ── Week ────────────────────────────────────────────────────────
-    const w    = s.weekly || {};
-    const wMin = w.minutes    ?? 0;
-    const wG   = getGoal('week') ?? (w.goalMinutes ?? 150);
-    const wPct = Math.min(100, Math.round(wMin / wG * 100));
-    $('weekLabel').textContent = w.weekKey || '–';
-    $('weekNums').textContent  = `${wMin} / ${wG} min`;
-    $('weekFill').style.width  = wPct + '%';
-    $('weekFill').className    = 'progress-fill' + (wPct >= 100 ? ' done' : wPct >= 80 ? ' over' : '');
-    $('weekSub').textContent   = `${w.count ?? 0} kertaa · ${wPct}%`;
+    const wG    = getGoal('week') ?? (s.weekly?.goalMinutes ?? 150);
+    const byWk  = weekMap(s);
+    const curK  = isoKey(todayUtc());
+    const wMin  = byWk[curK] || 0;
+    const wCnt  = s.weekly?.weekKey === curK ? s.weekly.count : null;
+    const wPct  = wG > 0 ? Math.round(wMin / wG * 100) : 0;
+    const past  = prevWeekKeys(curK, 9);
+    $('ringPct').textContent  = wPct + ' %';
+    $('weekNums').textContent = `${wMin} / ${wG} min`;
+    $('weekRing').style.background =
+      `conic-gradient(${wPct >= 100 ? '#15803d' : '#1a73e8'} ${Math.min(100, wPct)}%, #e8eaf0 0)`;
+    $('weekSub').textContent  = (wCnt ? `${wCnt} kertaa · ` : '') +
+      (wMin >= wG ? '🎉 Viikkotavoite täynnä!' : `${wG - wMin} min tavoitteeseen`);
+    const delta = wMin - (byWk[past[0]] || 0);
+    $('kpiDelta').textContent  = delta > 0 ? '+' + delta : delta < 0 ? 1 - delta : '0';
+    $('kpiDeltaLbl').textContent = delta > 0 ? 'min yli viime viikon 🎉' : delta < 0 ? 'min: ohitat viime viikon' : 'min vs. viime viikko';
+    $('kpiStreak').textContent = weekStreak(byWk, curK);
+    $('kpiCount').textContent  = s.totalCount ?? '–';
+    renderTrend(byWk, past, wMin, wG);
+    if ('voima' in s) voimaData = s.voima;   // tallennusvastaus ei sisällä voimaa
+    renderVoima(voimaData);
+    renderTable(byWk, [curK, ...past.slice(0, 7)], wG);
 
     // ── Bars ────────────────────────────────────────────────────────
-    renderBars(s.recentWeeks || [], wG, w.weekKey);
+    renderBars([curK, ...past].reverse().map(k => ({ weekKey: k, minutes: byWk[k] || 0 })), wG, curK);
 
     // ── Month ───────────────────────────────────────────────────────
     const m    = s.monthly || {};
@@ -1079,13 +1195,13 @@
     $('monthSub').textContent   = `${m.count ?? 0} kertaa · ${mPct}%`;
 
     // ── Heatmap ─────────────────────────────────────────────────────
-    renderHeatmap(s.yearWeeks || []);
+    renderHeatmap(Object.entries(weekMap(s)).map(([weekKey, minutes]) => ({ weekKey, minutes })));
 
     // ── Summary + distribution ──────────────────────────────────────
     const yw          = s.yearWeeks   || [];
     const activeWks   = yw.filter(x => (x.minutes || 0) > 0);
     const bestWk      = activeWks.length ? Math.max(...activeWks.map(x => x.minutes || 0)) : 0;
-    const avgWk       = activeWks.length ? Math.round(s.totalMinutes / activeWks.length) : 0;
+    const avgWk       = activeWks.length ? Math.round(activeWks.reduce((a, x) => a + x.minutes, 0) / activeWks.length) : 0;
     $('summTotal').textContent = s.totalMinutes ?? '–';
     $('summAvg').textContent   = activeWks.length ? avgWk : '–';
     $('summBest').textContent  = bestWk || '–';
@@ -1103,7 +1219,7 @@
     }
 
     // ── Streak ──────────────────────────────────────────────────────
-    const streak = calcStreak(yw);
+    const streak = weekStreak(byWk, curK);
     if (streak >= 0) {
       $('streakCard').style.display = 'block';
       $('streakNum').textContent    = streak;
@@ -1140,7 +1256,7 @@
     outer.querySelectorAll('.goal-line,.goal-tag').forEach(e => e.remove());
     if (!weeks.length) return;
 
-    const CHART_H = 80;
+    const CHART_H = 170;
     const maxMin  = Math.max(...weeks.map(x => x.minutes || 0), goalMin, 1);
 
     // Goal dashed line
@@ -1175,7 +1291,7 @@
 
       const lbl = document.createElement('div');
       lbl.className   = 'bar-wk-lbl' + (isCW ? ' active' : '');
-      lbl.textContent = (i % 2 === 0 || isCW) ? `V${wNum}` : '';
+      lbl.textContent = `V${wNum}`;
       labels.appendChild(lbl);
     });
   }
@@ -1208,11 +1324,14 @@
   // ── Heatmap ────────────────────────────────────────────────────────
   function renderHeatmap(yearWeeks) {
     const row   = $('heatmapRow'); row.innerHTML = '';
+    const isoYear = isoKey(todayUtc()).slice(0, 4);   // 1.–3.1.2027 kuuluu vielä vuoden 2026 viikkoon 53
+    $('hmYear').textContent = isoYear;
+    yearWeeks = yearWeeks.filter(x => String(x.weekKey || '').startsWith(isoYear));
     const now   = new Date();
-    const d1    = new Date(now.getFullYear(), 0, 1);
-    const cwNum = Math.ceil(((now - d1) / 864e5 + d1.getDay() + 1) / 7);
+    const cwNum = +isoKey(todayUtc()).split('-W')[1];
+    const weeks = +isoKey(new Date(Date.UTC(+isoYear, 11, 28))).split('-W')[1]; // 52 tai 53
 
-    for (let i = 1; i <= 52; i++) {
+    for (let i = 1; i <= weeks; i++) {
       const wk   = yearWeeks.find(x => {
         const n = x.weekNum || (x.weekKey ? parseInt(x.weekKey.split('-W')[1]) : null);
         return n === i;
@@ -1236,6 +1355,8 @@
       nl.textContent = showN ? i : '';
       wrap.appendChild(cell); wrap.appendChild(nl); row.appendChild(wrap);
     }
+    const cur = row.querySelector('.cw');
+    if (cur) row.parentElement.scrollLeft = cur.offsetLeft - row.offsetLeft - row.parentElement.clientWidth + 40;
   }
 
   // ── Per-tag list ───────────────────────────────────────────────────
@@ -1250,22 +1371,78 @@
     });
   }
 
-  // ── Streak calc ────────────────────────────────────────────────────
-  function calcStreak(yearWeeks) {
-    if (!yearWeeks.length) return 0;
-    const now   = new Date();
-    const d1    = new Date(now.getFullYear(), 0, 1);
-    const cwNum = Math.ceil(((now - d1) / 864e5 + d1.getDay() + 1) / 7);
-    let streak  = 0;
-    for (let w = cwNum; w >= 1; w--) {
-      const wk = yearWeeks.find(x => {
-        const n = x.weekNum || (x.weekKey ? parseInt(x.weekKey.split('-W')[1]) : null);
-        return n === w;
-      });
-      if (wk && (wk.minutes || 0) > 0) streak++;
-      else break;
+  // ── Voima ──────────────────────────────────────────────────────────
+  function renderVoima(v) {
+    $('voimaCard').style.display = v ? 'block' : 'none';
+    if (!v) return;
+    const pct = n => n === null ? 'uusi' : (n > 0 ? '+' : '') + n + ' %';
+    const el  = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+    $('voimaMain').textContent = v.muutos === null ? 'Lähtötaso tallessa — kehitys näkyy toisesta kerrasta.'
+      : v.muutos > 0 ? `Voimasi on kasvanut keskimäärin ${v.muutos} %! 🎉`
+      : 'Pohja on rakenteilla. Jokainen sarja lasketaan.';
+    $('voimaRyhmat').replaceChildren(...v.ryhmat.map(r => {
+      const box = el('div', '', 'kpi');
+      box.append(el('div', pct(r.muutos), 'kpi-val'), el('div', r.ryhma, 'kpi-lbl'));
+      return box;
+    }));
+    $('voimaRows').replaceChildren(...v.liikkeet.map(l => {
+      const tr = document.createElement('tr');
+      tr.append(el('td', l.nimi), el('td', l.max + ' kg'), el('td', pct(l.muutos), l.muutos > 0 ? 'up' : 'down'));
+      return tr;
+    }));
+  }
+
+  // ── Viikkodata, putki, trendi, taulukko ────────────────────────────
+  function todayUtc() {
+    const n = new Date();
+    return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));
+  }
+  function weekMap(s) {
+    const m = {};
+    [...(s.yearWeeks || []), ...(s.recentWeeks || [])].forEach(x => { m[x.weekKey] = x.minutes || 0; });
+    return m;
+  }
+  // Kesken oleva viikko ei katkaise putkea
+  function weekStreak(byWk, curK) {
+    let n = byWk[curK] > 0 ? 1 : 0;
+    for (const k of prevWeekKeys(curK, 60)) { if (!(byWk[k] > 0)) break; n++; }
+    return n;
+  }
+  function renderTrend(byWk, past, wMin, goal) {
+    const avg  = keys => Math.round(keys.reduce((a, k) => a + (byWk[k] || 0), 0) / keys.length);
+    const act  = keys => keys.filter(k => byWk[k] > 0).length;
+    const now4 = past.slice(0, 4), old4 = past.slice(4, 8);
+    const a = avg(now4), o = avg(old4);
+    let main = `Viimeiset 4 viikkoa: ${a} min/vko`;
+    if (act(old4) >= 2 && o > 0) {
+      const d = Math.round((a / o - 1) * 100);
+      main += d > 0 ? ` — ${d} % enemmän kuin sitä ennen! 📈` : ` (sitä ennen ${o})`;
     }
-    return streak;
+    $('trendMain').textContent = main;
+
+    let base = null;
+    try { base = JSON.parse(localStorage.getItem('baseline_' + gu())); } catch (e) {}
+    $('trendBase').textContent = base && base.min > 0 && a > base.min
+      ? `💪 ${Math.round((a / base.min - 1) * 100)} % yli lähtötasosi (${base.min} min/vko)` : '';
+
+    let tip;
+    if (wMin >= goal)        tip = 'Tavoite on täynnä. Nyt kevyt kävely tai lepo on hyvä valinta.';
+    else if (act(now4) < 2)  tip = 'Aloita pienesti: kaksi 20 minuutin kävelyä tällä viikolla riittää alkuun.';
+    else if (a >= goal)      tip = 'Perustaso on kunnossa. Pidä 1–2 voimaharjoitusta viikossa mukana.';
+    else {
+      const next = Math.min(goal, Math.max(a + 10, Math.round(a * 1.1)));
+      tip = `Seuraava askel: noin ${next} min tällä viikolla (hieman yli keskiarvosi).`;
+    }
+    $('trendTip').textContent = '💡 ' + tip;
+  }
+  function renderTable(byWk, keys, goal) {
+    const prev = prevWeekKeys(keys[keys.length - 1], 1)[0];
+    $('wkRows').innerHTML = keys.map((k, i) => {
+      const m = byWk[k] || 0, d = m - (byWk[keys[i + 1] || prev] || 0);
+      const mark = m >= goal ? '✅' : i === 0 ? '⏳' : Math.round(m / goal * 100) + ' %';
+      return `<tr><td>V${+k.split('-W')[1]}${i === 0 ? ' (nyt)' : ''}</td><td><b>${m}</b></td>` +
+             `<td class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '▲ +' + d : d < 0 ? '▼ ' + d : '–'}</td><td>${mark}</td></tr>`;
+    }).join('');
   }
 
   // ── Activity Calendar ──────────────────────────────────────────────
@@ -1404,6 +1581,119 @@
     $('memeImg').src = ''; $('memeImg').style.display = 'none'; $('memeText').textContent = '';
   }
 
+  // ── Juhlaruutu (v2) ────────────────────────────────────────────────
+  // Faktat ovat käsin valittu lista — ei tekoälyn tuottamia.
+  const FACTS = [
+    'WHO suosittelee aikuisille 150–300 minuuttia kohtuukuormitteista liikuntaa viikossa. Jokainen minuutti vie sinua sinne!',
+    'WHO suosittelee lihaskuntoharjoittelua vähintään 2 päivänä viikossa.',
+    'Kaikki liike lasketaan: vähäinenkin liikunta on parempi kuin ei mitään.',
+    'Säännöllinen liikunta auttaa alentamaan verenpainetta.',
+    'Säännöllinen liikunta parantaa usein unen laatua.',
+    'Voimaharjoittelun alussa voima kasvaa nopeasti, koska hermosto oppii käyttämään lihaksia paremmin.',
+    'Kun kestävyyskunto paranee, leposyke usein laskee.',
+    'Jo yksi liikuntakerta voi kohentaa mielialaa.',
+    'Sopiva kohtuuteho: pystyt puhumaan, mutta et laulamaan.',
+    'Lepo on osa harjoittelua: kehitys tapahtuu palautuessa.'
+  ];
+  const PRAISE = ['UPEAA! 🎉', 'MIELETÖNTÄ! 🚀', 'SINÄ TEIT SEN! 🏆', 'AIVAN HUIPPUA! ⭐', 'LEGENDAARISTA! 🔥', 'BRAVO! 👏'];
+  const SPORT_PRAISE = {
+    'Kuntosali': 'Rauta liikkui ja voima kasvaa 💪', 'Kotitreeni': 'Kotisali kunniaan — kynnys ylitetty 🏠',
+    'Salibandy': 'Hiki, hengästys ja hyvä peli 🏑', 'Kävely': 'Askel askeleelta kovempaan kuntoon 🚶',
+    'Juoksu': 'Sydän kiittää jokaisesta askeleesta 🏃', 'Pyöräily': 'Polkaisit itsesi eteenpäin 🚴',
+    'Uinti': 'Koko kroppa töissä 🏊', 'Jooga': 'Liikkuvuutta ja rauhaa 🧘', 'Kuntopiiri': 'Koko kierros taputeltu 🔄'
+  };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  function nextFact() {
+    let i = 0;
+    try { i = parseInt(localStorage.getItem('factIdx')) || 0; localStorage.setItem('factIdx', i + 1); } catch (e) {}
+    return FACTS[i % FACTS.length];
+  }
+
+  // Lähtötaso = neljän viimeisen TÄYDEN viikon keskiarvo (min/vko), vähintään 2 aktiivista viikkoa.
+  // Tallennetaan laitteelle käyttäjäkohtaisesti; säilyy vuoden vaihtuessa.
+  function isoKey(date) {
+    const d = new Date(date.getTime());
+    d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+    const y = d.getUTCFullYear();
+    const n = Math.ceil(((d - Date.UTC(y, 0, 1)) / 86400000 + 1) / 7);
+    return y + '-W' + String(n).padStart(2, '0');
+  }
+  function prevWeekKeys(weekKey, count) {
+    const m = /^(\d{4})-W(\d{2})$/.exec(weekKey || '');
+    if (!m) return [];
+    const jan4 = new Date(Date.UTC(+m[1], 0, 4));
+    const mon = jan4.getTime() - ((jan4.getUTCDay() || 7) - 1) * 86400000 + (+m[2] - 1) * 7 * 86400000;
+    return Array.from({ length: count }, (_, i) => isoKey(new Date(mon - (i + 1) * 7 * 86400000)));
+  }
+  function calcBaseline(s) {
+    const mins4 = prevWeekKeys((s.weekly || {}).weekKey, 4).map(k => {
+      const w = (s.recentWeeks || []).find(x => x.weekKey === k);
+      return w ? (w.minutes || 0) : 0;
+    });
+    if (mins4.filter(m => m > 0).length < 2) return null;
+    return Math.round(mins4.reduce((a, b) => a + b, 0) / 4);
+  }
+  function getBaseline(s, user) {
+    const key = 'baseline_' + user;
+    try {
+      const old = JSON.parse(localStorage.getItem(key));
+      if (old && old.min > 0) return old;
+    } catch (e) {}
+    const min = calcBaseline(s);
+    if (!min) return null;
+    const b = { min, date: new Date().toLocaleDateString('fi-FI'), isNew: true };
+    try { localStorage.setItem(key, JSON.stringify({ min: b.min, date: b.date })); } catch (e) {}
+    return b;
+  }
+  function resetBaseline() {
+    try { localStorage.removeItem('baseline_' + gu()); } catch (e) {}
+    $('cheerBase').textContent = 'Lähtötaso nollattu — uusi lasketaan seuraavan kirjauksen yhteydessä.';
+    $('cheerReset').style.display = 'none';
+  }
+
+  function celebrate(s, user, tag, minutes) {
+    const w = s.weekly || {};
+    const wMin = w.minutes || 0;
+    const wG = getGoal('week') ?? (w.goalMinutes ?? 150);
+    $('cheerTitle').textContent = pick(PRAISE);
+    $('cheerSport').textContent = `${SPORT_PRAISE[tag] || 'Hieno suoritus'} · ${minutes} min`;
+
+    const lines = [];
+    if (s.totalCount) lines.push(s.totalCount % 10 === 0
+      ? `🏅 TASALUKU: ${s.totalCount}. suoritus!` : `🏅 Tämä oli jo ${s.totalCount}. suorituksesi.`);
+    if (w.count) lines.push(`📅 Tällä viikolla ${w.count}× ja ${wMin} min.`);
+    if (wG > 0 && wMin > 0) lines.push(wMin >= wG
+      ? `🎯 VIIKKOTAVOITE TÄYNNÄ (${wMin}/${wG} min)!`
+      : `🎯 ${Math.round(wMin / wG * 100)} % viikkotavoitteesta — ${wG - wMin} min jäljellä.`);
+    $('cheerStats').innerHTML = '';
+    lines.forEach(t => { const d = document.createElement('div'); d.textContent = t; $('cheerStats').appendChild(d); });
+
+    const b = getBaseline(s, user);
+    let base = '';
+    if (b && wMin > 0) {
+      const d = Math.round((wMin / b.min - 1) * 100);
+      base = d > 0 ? `📈 Liikut tällä viikolla jo ${d} % enemmän kuin lähtötasolla (${b.min} min/vko)!`
+                   : `📈 ${Math.round(wMin / b.min * 100)} % lähtötason viikosta (${b.min} min) on jo kasassa.`;
+      if (b.isNew) base += ' Lähtötaso asetettiin juuri viimeisen 4 viikon perusteella.';
+    }
+    $('cheerBase').textContent = base;
+    $('cheerReset').style.display = b ? 'inline' : 'none';
+    $('cheerFact').textContent = '💡 ' + nextFact();
+
+    const box = $('confetti'); box.innerHTML = '';
+    const cols = ['#4285f4', '#ea4335', '#fbbc04', '#34a853', '#ab47bc', '#ff7043'];
+    for (let i = 0; i < 90; i++) {
+      const p = document.createElement('i');
+      p.style.left = Math.random() * 100 + '%';
+      p.style.background = pick(cols);
+      p.style.animationDelay = Math.random() * 1.2 + 's';
+      p.style.animationDuration = 2.2 + Math.random() * 1.8 + 's';
+      box.appendChild(p);
+    }
+    $('cheer').classList.add('open');
+  }
+  function closeCheer() { $('cheer').classList.remove('open'); $('confetti').innerHTML = ''; }
+
   // ── Workout POST ───────────────────────────────────────────────────
   $('workoutForm').addEventListener('submit', async ev => {
     ev.preventDefault(); hideMeme();
@@ -1432,6 +1722,7 @@
         return;
       }
       cached = json.saved;
+      try { celebrate(json.saved, user, tag, mins); } catch (e) { console.warn('celebrate', e); }
       setMsg('workoutStatus', `✓ Tallennettu! Yhteensä ${json.saved.totalCount ?? 0}×`, 'success');
       if (json.saved.surpriseShown && json.saved.memeUrl) showMeme(json.saved.memeUrl);
       resetMin(); $('workoutNote').value = '';
